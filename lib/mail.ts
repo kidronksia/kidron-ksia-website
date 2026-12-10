@@ -21,9 +21,11 @@ export function recipients(): string[] {
     .filter(Boolean);
 }
 
-let transporter: nodemailer.Transporter | undefined;
+type Transporter = ReturnType<typeof nodemailer.createTransport>;
 
-function getTransporter(): nodemailer.Transporter {
+let transporter: Transporter | undefined;
+
+function getTransporter(): Transporter {
   if (!transporter) {
     transporter = nodemailer.createTransport({
       service: "gmail",

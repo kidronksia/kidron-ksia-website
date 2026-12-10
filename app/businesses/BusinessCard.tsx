@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { businessHref, type Business } from "@/lib/businesses";
-import { ChevronIcon } from "./Icons";
+import { ChevronIcon } from "@/components/Icons";
 
 // One clickable business card. Used on the Businesses page and on Home.
 export default function BusinessCard({ business }: { business: Business }) {
