@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Colors: uniform green, brass, and a cool off-white */
+@theme static {
+  --color-post: #17261f;
+  --color-post-deep: #0f1a15;
+  --color-brass: #b8923a;
+  --color-brass-soft: #e3d3a6;
+  --color-fog: #e3e9e4;
+  --color-paper: #eff3ee;
+  --color-ink: #16201b;
+  --color-slate: #4a5750;
 }
 
+/* Fonts are loaded in layout.tsx and exposed as CSS variables */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+  --font-body: var(--font-public-sans), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--color-fog);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+/* Dark gradient background with soft colored glows and a faint dot grid.
+   Put content inside it with "relative z-10". */
+.hero-bg {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-fog);
+  background-color: var(--color-post-deep);
+  background-image:
+    radial-gradient(48rem 32rem at 88% 35%, rgba(184, 146, 58, 0.28), transparent 62%),
+    radial-gradient(40rem 30rem at 100% 100%, rgba(52, 168, 96, 0.22), transparent 62%),
+    radial-gradient(44rem 28rem at 0% 0%, rgba(48, 98, 150, 0.28), transparent 62%),
+    linear-gradient(160deg, #0f1a15 0%, #17261f 55%, #12201a 100%);
+}
+
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(237, 240, 238, 0.1) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+}
+
+/* Fades the bottom of a dark hero into the page background.
+   Keep content at least 7rem above the bottom edge. */
+.hero-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 7rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 7rem), transparent);
+}
+
+/* Frosted glass look for buttons and chips on dark backgrounds */
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Hero entrance */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Progress bar inside the active slider dot */
+@keyframes fill-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
