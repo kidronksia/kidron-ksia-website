@@ -142,6 +142,32 @@ export default function Chatbot() {
 
   return (
     <>
+      {/* Gentle floating motion for the chat button. It pauses on hover and is
+          switched off for visitors who prefer reduced motion. */}
+      <style>{`
+        @keyframes kidron-float {
+          0%, 100% { translate: 0 0; }
+          50% { translate: 0 -7px; }
+        }
+        @keyframes kidron-wiggle {
+          0%, 86%, 100% { rotate: 0deg; }
+          89% { rotate: -10deg; }
+          92% { rotate: 10deg; }
+          95% { rotate: -6deg; }
+          98% { rotate: 3deg; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .kidron-chat-bob {
+            animation:
+              kidron-float 3.2s ease-in-out infinite,
+              kidron-wiggle 7s ease-in-out 2s infinite;
+          }
+          .kidron-chat-bob:hover {
+            animation-play-state: paused;
+          }
+        }
+      `}</style>
+
       {open && (
         <div
           role="dialog"
@@ -323,7 +349,7 @@ export default function Chatbot() {
               : "Chat with us"
         }
         aria-expanded={open}
-        className="fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-post text-fog shadow-xl shadow-black/30 ring-2 ring-white/80 transition duration-300 hover:scale-105 sm:right-6"
+        className={`fixed bottom-5 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-post text-fog shadow-xl shadow-black/30 ring-2 ring-white/80 transition duration-300 hover:scale-105 sm:right-6${open ? "" : " kidron-chat-bob"}`}
       >
         {open ? (
           <CloseIcon className="h-6 w-6" />

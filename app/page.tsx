@@ -77,9 +77,9 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 pb-28 pt-12 sm:px-6 md:min-h-[min(100svh,64rem)] md:grid-cols-[1.5fr_1fr] md:gap-10 md:pb-32 md:pt-16">
           <div className="text-center md:text-left">
             <h1 className="fade-up mx-auto max-w-3xl font-display text-5xl font-bold leading-[1.05] sm:text-6xl md:mx-0 xl:text-7xl">
-              Security and investigation services.{" "}
-              <span className="block whitespace-nowrap bg-gradient-to-r from-brass to-brass-soft bg-clip-text text-transparent [font-size:min(2.9rem,10.5vw)] sm:inline sm:whitespace-normal sm:[font-size:inherit]">
-                We serve to protect.
+              Security and Investigation Services.{" "}
+              <span className="block whitespace-nowrap bg-gradient-to-r from-brass to-brass-soft bg-clip-text text-transparent [font-size:min(2.9rem,10vw)] sm:inline sm:whitespace-normal sm:[font-size:inherit]">
+                We Serve to Protect
               </span>
             </h1>
             <p
