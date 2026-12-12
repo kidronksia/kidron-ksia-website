@@ -65,7 +65,8 @@ export default function HeroLogo() {
           width={600}
           height={600}
           priority
-          className="h-auto w-40 rounded-full shadow-2xl shadow-black/50 ring-4 ring-white/20 sm:w-48 md:w-56 lg:w-80 xl:w-96"
+          sizes="(min-width: 1280px) 384px, (min-width: 1024px) 320px, (min-width: 768px) 256px, (min-width: 640px) 352px, 66vw"
+          className="h-auto w-[min(66vw,17rem)] rounded-full shadow-2xl shadow-black/50 ring-4 ring-white/20 sm:w-[min(52vw,22rem)] md:w-64 lg:w-80 xl:w-96"
         />
       </div>
     </div>
